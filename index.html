@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management - Kelola Tugas Anda</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    Task Manager
+                </h1>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total</span>
+                        <span class="stat-value" id="total-tasks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Selesai</span>
+                        <span class="stat-value" id="completed-tasks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Pending</span>
+                        <span class="stat-value" id="pending-tasks">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Add Task Section -->
+            <section class="add-task-section">
+                <div class="add-task-card">
+                    <h2>Tambah Tugas Baru</h2>
+                    <form id="task-form" class="task-form">
+                        <div class="form-group">
+                            <label for="task-title">Judul Task</label>
+                            <input 
+                                type="text" 
+                                id="task-title" 
+                                placeholder="Masukkan judul task..." 
+                                required
+                                autocomplete="off"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="task-description">Deskripsi (Opsional)</label>
+                            <textarea 
+                                id="task-description" 
+                                placeholder="Tambahkan deskripsi detail..."
+                                rows="3"
+                            ></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="task-priority">Prioritas</label>
+                                <select id="task-priority">
+                                    <option value="low">Rendah</option>
+                                    <option value="medium" selected>Sedang</option>
+                                    <option value="high">Tinggi</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="task-due-date">Deadline</label>
+                                <input type="date" id="task-due-date">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            Tambah Task
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">
+                        Semua
+                        <span class="filter-count" id="count-all">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="pending">
+                        Pending
+                        <span class="filter-count" id="count-pending">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        Selesai
+                        <span class="filter-count" id="count-completed">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="high">
+                        Prioritas Tinggi
+                        <span class="filter-count" id="count-high">0</span>
+                    </button>
+                </div>
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Cari task..."
+                        autocomplete="off"
+                    >
+                </div>
+            </section>
+
+            <!-- Tasks List Section -->
+            <section class="tasks-section">
+                <div id="tasks-container" class="tasks-container">
+                    <div class="empty-state" id="empty-state">
+                        <h3>Belum ada task</h3>
+                        <p>Tambahkan task pertama anda untuk memulai!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Task</h2>
+                <button class="modal-close" id="close-modal">&times;</button>
+            </div>
+            <form id="edit-task-form" class="task-form">
+                <input type="hidden" id="edit-task-id">
+                <div class="form-group">
+                    <label for="edit-task-title">Judul Task</label>
+                    <input 
+                        type="text" 
+                        id="edit-task-title" 
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="edit-task-description">Deskripsi</label>
+                    <textarea 
+                        id="edit-task-description" 
+                        rows="3"
+                    ></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-task-priority">Prioritas</label>
+                        <select id="edit-task-priority">
+                            <option value="low">Rendah</option>
+                            <option value="medium">Sedang</option>
+                            <option value="high">Tinggi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-task-due-date">Tanggal Jatuh Tempo</label>
+                        <input type="date" id="edit-task-due-date">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-edit">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
